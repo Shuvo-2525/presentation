@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background-color: #020617;
+}
+
+/* Ensure the container looks perfect when in fullscreen mode */
+div:fullscreen {
+  background-color: #020617;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
