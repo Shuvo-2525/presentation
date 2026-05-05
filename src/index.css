@@ -1,3 +1,8 @@
+@font-face {
+  font-family: 'Autography';
+  src: url('./assets/Autography-DOLnW.otf') format('opentype');
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

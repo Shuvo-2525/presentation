@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ShurikenIcon from './assets/shuriken-menu-icon.png.png';
 import { 
   Target, 
   PieChart, 
@@ -29,6 +30,8 @@ const Presentation = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedCard, setSelectedCard] = useState(null);
+  const [expandedAccordion, setExpandedAccordion] = useState(1);
   const containerRef = useRef(null);
 
   const toggleFullScreen = () => {
@@ -86,21 +89,21 @@ const Presentation = () => {
     {
       id: 1,
       title: "কৌশলগত মার্কেটিং প্ল্যান ২০২৬",
-      subtitle: "গাজীপুর কলেজে ভর্তি বৃদ্ধির জন্য ২-ধাপ বিশিষ্ট বিশ্লেষণমূলক কার্যপ্রণালী",
+      subtitle: "ইমপো এঞ্জেলস স্কুল এন্ড কলেজে ভর্তি বৃদ্ধির জন্য ২-ধাপ বিশিষ্ট বিশ্লেষণমূলক কার্যপ্রণালী",
       icon: <TrendingUp className="w-16 h-16 text-blue-400 mb-6" />,
       content: (
         <motion.div className="flex flex-col md:flex-row items-center gap-12 mt-8 text-left" variants={itemVariants}>
           <div className="flex-1 space-y-8">
             <div>
               <p className="text-xl text-slate-300 font-light leading-relaxed">
-                আমাদের লক্ষ্য হলো গাজীপুর কলেজের জন্য একটি সুনির্দিষ্ট এবং অত্যন্ত কার্যকর ডিজিটাল মার্কেটিং ইকোসিস্টেম তৈরি করা। যেখানে ন্যূনতম খরচে সর্বোচ্চ সংখ্যক সঠিক শিক্ষার্থী ভর্তি নিশ্চিত করা যায়।
+                আমাদের লক্ষ্য হলো ইমপো এঞ্জেলস স্কুল এন্ড কলেজের জন্য একটি সুনির্দিষ্ট এবং অত্যন্ত কার্যকর ডিজিটাল মার্কেটিং ইকোসিস্টেম তৈরি করা। যেখানে ন্যূনতম খরচে সর্বোচ্চ সংখ্যক সঠিক শিক্ষার্থী ভর্তি নিশ্চিত করা যায়।
               </p>
             </div>
             <div className="flex flex-col md:flex-row gap-4 md:gap-6 w-full">
               <motion.div whileHover={{ scale: 1.05 }} className="bg-slate-800/50 p-4 md:p-6 rounded-2xl border border-slate-700 w-full backdrop-blur-sm relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <Target className="w-10 h-10 text-emerald-400 mb-4" />
-                <h3 className="text-4xl font-bold text-white mb-2">৫০০-৮০০</h3>
+                <h3 className="text-4xl font-bold text-white mb-2">২০০-৩০০</h3>
                 <p className="text-slate-400 font-medium">ভর্তির লক্ষ্যমাত্রা (শিক্ষার্থী)</p>
               </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} className="bg-slate-800/50 p-4 md:p-6 rounded-2xl border border-slate-700 w-full backdrop-blur-sm relative overflow-hidden group">
@@ -129,63 +132,99 @@ const Presentation = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl mx-auto">
             {/* Item 1 */}
-            <motion.div whileHover={{ y: -5 }} className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden group">
+            <motion.div 
+              whileHover={{ y: -5 }} 
+              onClick={() => setSelectedCard({
+                title: "ভিডিও প্রোডাকশন (২৫%)",
+                icon: <Video className="w-16 h-16 text-emerald-400 mb-6 mx-auto" />,
+                details: (
+                  <div className="text-left space-y-6">
+                    <ul className="text-slate-200 space-y-4 text-base">
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"/> ৩-৫টি প্রফেশনাল মানের ভিডিও</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"/> কলেজের আধুনিক অবকাঠামো প্রদর্শন</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"/> অভিজ্ঞ শিক্ষকদের সাথে সাক্ষাৎকার</li>
+                    </ul>
+                    <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-700">
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        <span className="text-blue-400 font-bold block mb-2 text-lg">গভীর বিশ্লেষণ:</span>
+                        উন্নত মানের ভিজ্যুয়াল কনটেন্ট শিক্ষার্থীদের মনে কলেজের প্রিমিয়াম ভাবমূর্তি তৈরি করে, যা প্রাথমিক আকর্ষণের জন্য সবচেয়ে জরুরি।
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
+              className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden group cursor-pointer hover:border-emerald-500/50 transition-all flex flex-col items-center justify-center text-center min-h-[220px]"
+            >
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Video className="w-32 h-32" />
               </div>
-              <h3 className="text-emerald-400 font-bold text-3xl mb-1">২৫%</h3>
-              <h4 className="text-white text-lg font-semibold mb-4 border-b border-slate-700 pb-2">ভিডিও প্রোডাকশন</h4>
-              <ul className="text-slate-300 space-y-3 text-sm mb-6 relative z-10">
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"/> ৩-৫টি প্রফেশনাল মানের ভিডিও</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"/> কলেজের আধুনিক অবকাঠামো প্রদর্শন</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0"/> অভিজ্ঞ শিক্ষকদের সাথে সাক্ষাৎকার</li>
-              </ul>
-              <div className="mt-auto bg-slate-900/50 p-3 rounded-lg border border-slate-800">
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <span className="text-blue-400 font-semibold block mb-1">গভীর বিশ্লেষণ:</span>
-                  উন্নত মানের ভিজ্যুয়াল কনটেন্ট শিক্ষার্থীদের মনে কলেজের প্রিমিয়াম ভাবমূর্তি তৈরি করে, যা প্রাথমিক আকর্ষণের জন্য সবচেয়ে জরুরি।
-                </p>
-              </div>
+              <h3 className="text-emerald-400 font-bold text-4xl mb-3">২৫%</h3>
+              <h4 className="text-white text-xl font-semibold mb-2">ভিডিও প্রোডাকশন</h4>
+              <p className="text-slate-400 text-sm mt-2 opacity-70 group-hover:opacity-100 transition-opacity">বিস্তারিত দেখতে ক্লিক করুন</p>
             </motion.div>
 
             {/* Item 2 */}
-            <motion.div whileHover={{ y: -5 }} className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden group">
+            <motion.div 
+              whileHover={{ y: -5 }} 
+              onClick={() => setSelectedCard({
+                title: "সচেতনতা তৈরি (ধাপ ১) - ২৫%",
+                icon: <Megaphone className="w-16 h-16 text-blue-400 mb-6 mx-auto" />,
+                details: (
+                  <div className="text-left space-y-6">
+                    <ul className="text-slate-200 space-y-4 text-base">
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"/> টার্গেট: গাজীপুর (১৮-২২ বছর)</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"/> ব্র্যান্ডিং এবং প্রাথমিক পরিচিতি</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-blue-500 mt-0.5 shrink-0"/> সময়কাল: ১৮ জুন, ২০২৬ পর্যন্ত</li>
+                    </ul>
+                    <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-700">
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        <span className="text-blue-400 font-bold block mb-2 text-lg">গভীর বিশ্লেষণ:</span>
+                        এটি ফানেলের উপরিভাগের (TOFU) কৌশল। কম খরচে ভিডিও ভিউয়ের মাধ্যমে পরবর্তীতে রিটার্গেটিং করার জন্য বিশাল দর্শক তৈরি করা।
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
+              className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden group cursor-pointer hover:border-blue-500/50 transition-all flex flex-col items-center justify-center text-center min-h-[220px]"
+            >
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Megaphone className="w-32 h-32" />
               </div>
-              <h3 className="text-emerald-400 font-bold text-3xl mb-1">২৫%</h3>
-              <h4 className="text-white text-lg font-semibold mb-4 border-b border-slate-700 pb-2">সচেতনতা তৈরি (ধাপ ১)</h4>
-              <ul className="text-slate-300 space-y-3 text-sm mb-6 relative z-10">
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 shrink-0"/> টার্গেট: গাজীপুর (১৮-২২ বছর)</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 shrink-0"/> ব্র্যান্ডিং এবং প্রাথমিক পরিচিতি</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-blue-500 mt-0.5 shrink-0"/> সময়কাল: ১৮ জুন, ২০২৬ পর্যন্ত</li>
-              </ul>
-              <div className="mt-auto bg-slate-900/50 p-3 rounded-lg border border-slate-800">
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <span className="text-blue-400 font-semibold block mb-1">গভীর বিশ্লেষণ:</span>
-                  এটি ফানেলের উপরিভাগের (TOFU) কৌশল। কম খরচে ভিডিও ভিউয়ের মাধ্যমে পরবর্তীতে রিটার্গেটিং করার জন্য বিশাল দর্শক তৈরি করা।
-                </p>
-              </div>
+              <h3 className="text-blue-400 font-bold text-4xl mb-3">২৫%</h3>
+              <h4 className="text-white text-xl font-semibold mb-2">সচেতনতা তৈরি (ধাপ ১)</h4>
+              <p className="text-slate-400 text-sm mt-2 opacity-70 group-hover:opacity-100 transition-opacity">বিস্তারিত দেখতে ক্লিক করুন</p>
             </motion.div>
 
             {/* Item 3 */}
-            <motion.div whileHover={{ y: -5 }} className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-amber-500/30 shadow-[0_0_30px_rgba(245,158,11,0.1)] relative overflow-hidden group">
+            <motion.div 
+              whileHover={{ y: -5 }} 
+              onClick={() => setSelectedCard({
+                title: "সরাসরি ভর্তি অ্যাড (ধাপ ২) - ৫০%",
+                icon: <Filter className="w-16 h-16 text-amber-400 mb-6 mx-auto" />,
+                details: (
+                  <div className="text-left space-y-6">
+                    <ul className="text-slate-200 space-y-4 text-base">
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0"/> সরাসরি ভর্তির আহ্বান ও পুশ</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0"/> লিড জেনারেশন (নাম ও নম্বর সংগ্রহ)</li>
+                      <li className="flex items-start gap-3"><CheckCircle className="w-5 h-5 text-amber-500 mt-0.5 shrink-0"/> সময়কাল: ১৯ জুন - ১৫ আগস্ট</li>
+                    </ul>
+                    <div className="bg-slate-900/80 p-5 rounded-xl border border-slate-700">
+                      <p className="text-sm text-slate-300 leading-relaxed">
+                        <span className="text-amber-400 font-bold block mb-2 text-lg">গভীর বিশ্লেষণ:</span>
+                        মূল বাজেটের অর্ধেক বিনিয়োগ হবে এখানে। এটি ফানেলের নিম্নভাগ (BOFU), যেখান থেকে সরাসরি রিটার্ন (ROI) বা চূড়ান্ত ভর্তি নিশ্চিত হবে।
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
+              className="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl relative overflow-hidden group cursor-pointer hover:border-amber-500/50 transition-all flex flex-col items-center justify-center text-center min-h-[220px]"
+            >
               <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Filter className="w-32 h-32" />
               </div>
-              <h3 className="text-amber-400 font-bold text-3xl mb-1">৫০%</h3>
-              <h4 className="text-white text-lg font-semibold mb-4 border-b border-slate-700 pb-2">সরাসরি ভর্তি অ্যাড (ধাপ ২)</h4>
-              <ul className="text-slate-300 space-y-3 text-sm mb-6 relative z-10">
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0"/> সরাসরি ভর্তির আহ্বান ও পুশ</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0"/> লিড জেনারেশন (নাম ও নম্বর সংগ্রহ)</li>
-                <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-amber-500 mt-0.5 shrink-0"/> সময়কাল: ১৯ জুন - ১৫ আগস্ট</li>
-              </ul>
-              <div className="mt-auto bg-slate-900/50 p-3 rounded-lg border border-slate-800">
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  <span className="text-amber-400 font-semibold block mb-1">গভীর বিশ্লেষণ:</span>
-                  মূল বাজেটের অর্ধেক বিনিয়োগ হবে এখানে। এটি ফানেলের নিম্নভাগ (BOFU), যেখান থেকে সরাসরি রিটার্ন (ROI) বা চূড়ান্ত ভর্তি নিশ্চিত হবে।
-                </p>
-              </div>
+              <h3 className="text-amber-400 font-bold text-4xl mb-3">৫০%</h3>
+              <h4 className="text-white text-xl font-semibold mb-2">সরাসরি ভর্তি অ্যাড (ধাপ ২)</h4>
+              <p className="text-slate-400 text-sm mt-2 opacity-70 group-hover:opacity-100 transition-opacity">বিস্তারিত দেখতে ক্লিক করুন</p>
             </motion.div>
           </div>
         </motion.div>
@@ -322,34 +361,100 @@ const Presentation = () => {
         <motion.div variants={itemVariants} className="flex flex-col md:flex-row gap-12 w-full max-w-6xl mx-auto mt-8 items-center text-left">
           <div className="flex-1 relative border-l-2 border-slate-700 pl-8 space-y-12 py-4">
             {/* Step 1 */}
-            <motion.div whileHover={{ x: 5 }} className="relative">
-              <div className="absolute -left-[41px] top-1 bg-slate-900 border-2 border-amber-400 w-5 h-5 rounded-full shadow-[0_0_10px_rgba(251,191,36,0.5)]"></div>
-              <h4 className="text-xl font-bold text-white mb-2">১. এসএসসি রেজাল্ট ট্রিগার (The Trigger)</h4>
-              <p className="text-slate-400 mb-3 leading-relaxed">এসএসসি রেজাল্ট বের হওয়ার ঠিক আগের দিন ও পরের ৩ দিন বিজ্ঞাপনের বাজেট সর্বোচ্চ বাড়িয়ে দেওয়া। কারণ এই সময়ে খোঁজার তীব্রতা সবচেয়ে বেশি থাকে।</p>
-              <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner">
-                <span className="text-amber-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> রেজাল্ট প্রকাশের ৪৮ ঘণ্টার মধ্যে শিক্ষার্থীদের মানসিক প্রস্তুতি চূড়ান্ত পর্যায়ে থাকে। সঠিক সময়ে বিজ্ঞাপন দেখালে কনভার্শন হার বহুগুণ বেড়ে যায়।
+            <div className="relative group">
+              <div 
+                className={`absolute -left-[41px] top-1 bg-slate-900 border-2 w-5 h-5 rounded-full transition-all duration-300 ${expandedAccordion === 1 ? 'border-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.5)] scale-110' : 'border-slate-600 group-hover:border-amber-400/50'}`}
+              ></div>
+              <div 
+                className="cursor-pointer"
+                onClick={() => setExpandedAccordion(expandedAccordion === 1 ? null : 1)}
+              >
+                <h4 className={`text-xl font-bold mb-2 transition-colors duration-300 flex items-center justify-between ${expandedAccordion === 1 ? 'text-amber-400' : 'text-slate-300 group-hover:text-amber-400/80'}`}>
+                  ১. এসএসসি রেজাল্ট ট্রিগার (The Trigger)
+                  <span className="text-sm font-normal">{expandedAccordion === 1 ? '−' : '+'}</span>
+                </h4>
               </div>
-            </motion.div>
+              <AnimatePresence>
+                {expandedAccordion === 1 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="text-slate-400 mb-3 leading-relaxed pt-2">এসএসসি রেজাল্ট বের হওয়ার ঠিক আগের দিন ও পরের ৩ দিন বিজ্ঞাপনের বাজেট সর্বোচ্চ বাড়িয়ে দেওয়া। কারণ এই সময়ে খোঁজার তীব্রতা সবচেয়ে বেশি থাকে।</p>
+                    <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner mb-4">
+                      <span className="text-amber-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> রেজাল্ট প্রকাশের ৪৮ ঘণ্টার মধ্যে শিক্ষার্থীদের মানসিক প্রস্তুতি চূড়ান্ত পর্যায়ে থাকে। সঠিক সময়ে বিজ্ঞাপন দেখালে কনভার্শন হার বহুগুণ বেড়ে যায়।
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Step 2 */}
-            <motion.div whileHover={{ x: 5 }} className="relative">
-              <div className="absolute -left-[41px] top-1 bg-slate-900 border-2 border-blue-400 w-5 h-5 rounded-full shadow-[0_0_10px_rgba(96,165,250,0.5)]"></div>
-              <h4 className="text-xl font-bold text-white mb-2">২. রিটার্গেটিং লুপ (The Retargeting Loop)</h4>
-              <p className="text-slate-400 mb-3 leading-relaxed">যারা প্রথম ধাপে আমাদের কলেজের ভিডিওগুলো অন্তত ২৫% বা ৫০% দেখেছে, তাদের ট্র‍্যাক করে এই ধাপে শুধুমাত্র তাদেরকেই বারবার ভর্তির বিজ্ঞাপন দেখানো।</p>
-              <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner">
-                <span className="text-blue-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> পূর্ব-পরিচিত দর্শকদের পুনরায় টার্গেট করলে কস্ট-পার-লিড (CPL) ব্যাপকভাবে হ্রাস পায়, কারণ তারা ইতিমধ্যেই কলেজটিকে চেনে এবং বিশ্বাস করে।
+            <div className="relative group">
+              <div 
+                className={`absolute -left-[41px] top-1 bg-slate-900 border-2 w-5 h-5 rounded-full transition-all duration-300 ${expandedAccordion === 2 ? 'border-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)] scale-110' : 'border-slate-600 group-hover:border-blue-400/50'}`}
+              ></div>
+              <div 
+                className="cursor-pointer"
+                onClick={() => setExpandedAccordion(expandedAccordion === 2 ? null : 2)}
+              >
+                <h4 className={`text-xl font-bold mb-2 transition-colors duration-300 flex items-center justify-between ${expandedAccordion === 2 ? 'text-blue-400' : 'text-slate-300 group-hover:text-blue-400/80'}`}>
+                  ২. রিটার্গেটিং লুপ (The Retargeting Loop)
+                  <span className="text-sm font-normal">{expandedAccordion === 2 ? '−' : '+'}</span>
+                </h4>
               </div>
-            </motion.div>
+              <AnimatePresence>
+                {expandedAccordion === 2 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="text-slate-400 mb-3 leading-relaxed pt-2">যারা প্রথম ধাপে আমাদের কলেজের ভিডিওগুলো অন্তত ২৫% বা ৫০% দেখেছে, তাদের ট্র‍্যাক করে এই ধাপে শুধুমাত্র তাদেরকেই বারবার ভর্তির বিজ্ঞাপন দেখানো।</p>
+                    <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner mb-4">
+                      <span className="text-blue-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> পূর্ব-পরিচিত দর্শকদের পুনরায় টার্গেট করলে কস্ট-পার-লিড (CPL) ব্যাপকভাবে হ্রাস পায়, কারণ তারা ইতিমধ্যেই কলেজটিকে চেনে এবং বিশ্বাস করে।
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
 
             {/* Step 3 */}
-            <motion.div whileHover={{ x: 5 }} className="relative">
-              <div className="absolute -left-[41px] top-1 bg-slate-900 border-2 border-emerald-400 w-5 h-5 rounded-full shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
-              <h4 className="text-xl font-bold text-white mb-2">৩. বাধাহীন তথ্য সংগ্রহ (Frictionless Lead Capture)</h4>
-              <p className="text-slate-400 mb-3 leading-relaxed">ওয়েবসাইটে পাঠিয়ে সময় নষ্ট না করে, সরাসরি 'ফেসবুক লিড ফর্মের' মাধ্যমে অ্যাপের ভেতরেই শিক্ষার্থীদের নাম ও ফোন নম্বর সংগ্রহ করা।</p>
-              <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner">
-                <span className="text-emerald-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> ফেসবুকের নিজস্ব লিড ফর্ম ব্যবহার করলে ওয়েবসাইট লোডিং এর জন্য কেউ ফিরে যায় না, ফলে লিড কনভার্শন ২-৩ গুণ বেশি হয়।
+            <div className="relative group">
+              <div 
+                className={`absolute -left-[41px] top-1 bg-slate-900 border-2 w-5 h-5 rounded-full transition-all duration-300 ${expandedAccordion === 3 ? 'border-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.5)] scale-110' : 'border-slate-600 group-hover:border-emerald-400/50'}`}
+              ></div>
+              <div 
+                className="cursor-pointer"
+                onClick={() => setExpandedAccordion(expandedAccordion === 3 ? null : 3)}
+              >
+                <h4 className={`text-xl font-bold mb-2 transition-colors duration-300 flex items-center justify-between ${expandedAccordion === 3 ? 'text-emerald-400' : 'text-slate-300 group-hover:text-emerald-400/80'}`}>
+                  ৩. বাধাহীন তথ্য সংগ্রহ (Frictionless Lead Capture)
+                  <span className="text-sm font-normal">{expandedAccordion === 3 ? '−' : '+'}</span>
+                </h4>
               </div>
-            </motion.div>
+              <AnimatePresence>
+                {expandedAccordion === 3 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <p className="text-slate-400 mb-3 leading-relaxed pt-2">ওয়েবসাইটে পাঠিয়ে সময় নষ্ট না করে, সরাসরি 'ফেসবুক লিড ফর্মের' মাধ্যমে অ্যাপের ভেতরেই শিক্ষার্থীদের নাম ও ফোন নম্বর সংগ্রহ করা।</p>
+                    <div className="bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 text-sm text-slate-300 shadow-inner mb-4">
+                      <span className="text-emerald-400 font-bold block mb-1">মার্কেট ইনসাইট:</span> ফেসবুকের নিজস্ব লিড ফর্ম ব্যবহার করলে ওয়েবসাইট লোডিং এর জন্য কেউ ফিরে যায় না, ফলে লিড কনভার্শন ২-৩ গুণ বেশি হয়।
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
           <div className="flex-1 w-full flex justify-center">
              <img src="/images/slide4.png" alt="Conversion Funnel" className="w-full max-w-md rounded-2xl shadow-[0_0_60px_rgba(251,191,36,0.15)] border border-slate-700/50 object-cover" />
@@ -472,6 +577,39 @@ const Presentation = () => {
             <p className="text-xl text-slate-300 italic font-medium leading-relaxed max-w-3xl mx-auto px-8 py-6 bg-slate-900/50 rounded-2xl border border-slate-700/50">
               "একটি সুপরিকল্পিত এবং সঠিক সময়ের মার্কেটিং ক্যাম্পেইন শিক্ষার্থী অধিগ্রহণ ব্যয় (CAC) ব্যাপকভাবে কমিয়ে দেয়। কারণ এটি সঠিক সময়ে সঠিক শিক্ষার্থীর কাছে আপনার বার্তা পৌঁছে দেয়, যখন তার ভর্তির আগ্রহ সবচেয়ে বেশি থাকে।"
             </p>
+          </div>
+        </motion.div>
+      )
+    },
+    {
+      id: 7,
+      title: "",
+      subtitle: "",
+      icon: null,
+      content: (
+        <motion.div variants={itemVariants} className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-20 mt-12 w-full max-w-7xl mx-auto px-4">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 12, ease: "linear" }}
+            className="w-48 h-48 md:w-[400px] md:h-[400px] relative shrink-0"
+          >
+            <div className="absolute inset-0 bg-blue-500/10 rounded-full blur-[100px]"></div>
+            <img 
+              src={ShurikenIcon} 
+              alt="Shuriken IT" 
+              className="w-full h-full object-contain relative z-10"
+            />
+          </motion.div>
+          
+          <div className="text-center md:text-left">
+            <h2 
+              className="text-6xl md:text-[8rem] font-normal text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-600 py-12"
+              style={{ fontFamily: 'Autography', lineHeight: '1.4' }}
+            >
+              ShurikenIT
+            </h2>
+            <div className="h-px w-full md:w-3/4 bg-gradient-to-r from-slate-700 to-transparent my-6 hidden md:block"></div>
+            <p className="text-slate-400 text-xl font-medium pt-4 md:pt-0">আমরা তৈরি করি আধুনিক প্রযুক্তির সঠিক সমাধান</p>
           </div>
         </motion.div>
       )
@@ -605,6 +743,37 @@ const Presentation = () => {
               <img src={selectedImage.src} alt={selectedImage.title} className="w-full rounded-xl mb-6 shadow-[0_0_30px_rgba(0,0,0,0.5)] object-cover max-h-[50vh] bg-slate-950" />
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-3">{selectedImage.title}</h3>
               <p className="text-slate-300 leading-relaxed max-w-2xl mx-auto">{selectedImage.details}</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Card Details Popup Modal */}
+      <AnimatePresence>
+        {selectedCard && (
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }} 
+            exit={{ opacity: 0 }} 
+            className="absolute inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+            onClick={() => setSelectedCard(null)}
+          >
+            <motion.div 
+              initial={{ scale: 0.9, opacity: 0, y: 20 }} 
+              animate={{ scale: 1, opacity: 1, y: 0 }} 
+              exit={{ scale: 0.9, opacity: 0, y: 20 }} 
+              className="bg-slate-900 border border-slate-700 p-8 md:p-10 rounded-3xl max-w-2xl w-full text-center shadow-2xl relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button 
+                onClick={() => setSelectedCard(null)} 
+                className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 transition-colors text-xl font-bold"
+              >
+                ✕
+              </button>
+              {selectedCard.icon}
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-8 pb-4 border-b border-slate-800">{selectedCard.title}</h3>
+              {selectedCard.details}
             </motion.div>
           </motion.div>
         )}
